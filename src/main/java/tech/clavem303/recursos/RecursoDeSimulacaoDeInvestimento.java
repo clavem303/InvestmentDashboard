@@ -8,6 +8,7 @@ import tech.clavem303.servicos.ServicoDeSimulacao;
 import tech.clavem303.transferencia.HistoricoDeSimulacao;
 import tech.clavem303.transferencia.RequisicaoDaSimulacao;
 import tech.clavem303.transferencia.RespostaDaSimulacao;
+import tech.clavem303.transferencia.SimulacaoAgrupada;
 
 import java.util.List;
 
@@ -31,5 +32,12 @@ public class RecursoDeSimulacaoDeInvestimento {
     public Response buscarHistorico() {
         List<HistoricoDeSimulacao> historico = servico.buscarTodasSimulacoes();
         return Response.ok(historico).build();
+    }
+
+    @GET
+    @Path("simulacoes/por-produto-dia")
+    public Response relatorio() {
+        List<SimulacaoAgrupada> resumo = servico.buscarRelatorioDiario();
+        return Response.ok(resumo).build();
     }
 }

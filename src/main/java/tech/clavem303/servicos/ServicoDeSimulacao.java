@@ -53,6 +53,11 @@ public class ServicoDeSimulacao {
                 .collect(Collectors.toList());
     }
 
+    @Transactional
+    public List<SimulacaoAgrupada> buscarRelatorioDiario() {
+        return repositorioDeSimulacao.agruparPorProdutoEDia();
+    }
+
     private HistoricoDeSimulacao converterEntidadeParaHistorico(Simulacao entidade) {
         return new HistoricoDeSimulacao(
                 entidade.getId(),
